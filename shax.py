@@ -25,6 +25,7 @@ from rich.markup import escape
 from rich.panel import Panel
 from rich.progress import BarColumn, DownloadColumn, Progress, SpinnerColumn, TextColumn, TimeRemainingColumn, TransferSpeedColumn
 from rich.table import Table
+from rich.text import Text
 
 OUT_TTY = sys.stdout.isatty()
 c = Console(highlight=False) if OUT_TTY else Console(stderr=True, highlight=False)
@@ -89,7 +90,8 @@ def print_header(title, subtitle=""):
     body = f"[bold cyan]{title}[/bold cyan] [dim]v{VERSION}[/dim]"
     if subtitle:
         body += f"\n[dim]{subtitle}[/dim]"
-    c.print(Panel(body, border_style="cyan", width=PANEL_WIDTH, padding=(0, 1)))
+    width = min(max(PANEL_WIDTH, len(Text.from_markup(subtitle).plain) + 4), max(PANEL_WIDTH, c.width))
+    c.print(Panel(body, border_style="cyan", width=width, padding=(0, 1)))
 
 
 def print_summary(title, rows):
